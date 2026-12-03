@@ -21,16 +21,135 @@ jobs:
           repository: TheFanGuys/HVLS-360
           ref: main
           path: .hvls-src
-      - name: Copy the public magazine
+          token: ${{ secrets.HVLS360_READONLY_TOKEN }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Copy approved public magazine
         run: |
-          set -e
-          rm -rf hvls-360
-          mkdir -p hvls-360/editorial
-          cp .hvls-src/index.html .hvls-src/rss.xml .hvls-src/sitemap.xml hvls-360/
-          cp -r .hvls-src/articles .hvls-src/assets .hvls-src/resources hvls-360/
-          cp -r .hvls-src/editorial/media hvls-360/editorial/
-          rm -f hvls-360/articles/*.md
-          rm -rf .hvls-src
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, shutil
+          src = pathlib.Path('.hvls-src')
+          out = pathlib.Path('hvls-360')
+          manifest = """8b137891791fe96927ad78e64b0aad7bded08bdc articles/123.jpg
+          a1f11a7eeac02397f72fb854518639564a1e3a52 articles/abb-2026-ip66-vfd-field-report/index.html
+          9617e8e6c99b9974c22d914f694c4346a0d4c612 articles/annual-hvls-service-checklist/index.html
+          747718d713d0a06c4a253b3e4f254165d4fd36cc articles/cfei-vs-cfm-per-watt-field-guide/index.html
+          8b137891791fe96927ad78e64b0aad7bded08bdc articles/editorial-standards/123.jpg
+          f94d8c751c0975a6b5d30f83ec215903f9ad4b23 articles/editorial-standards/index.html
+          ef2e18df04501bea1a5d4ff448271587f802943b articles/greenheck-ds-series-2026-field-report/index.html
+          97da05cccfd1175a9cd7f557c109d5e939e25026 articles/hvls-air-movement-vs-ventilation/index.html
+          8a27dae15f1d9520c9bfcf82ecacbc52a93108cc articles/hvls-fan-clearances-four-manufacturers/index.html
+          448ed42b087704173c41825271702e476a4f392e articles/hvls-fan-guy-wires-safety-cables/index.html
+          39213c3234d948e3c4892a695945f5792333086f articles/hvls-fan-vfd-motor-cable-length/index.html
+          a9efdde4004d05b052bbb1fb4b1d84577e90eb44 articles/hvls-fans-sprinkler-interlock-field-guide/index.html
+          00ae19936c646752a0471c2165bd864fbd837200 articles/one-big-fan-vs-small-fans/index.html
+          68950619749fb0d06bde51bcd6344f0688de9cf4 articles/optidrive-e4-fan-service-guide/index.html
+          18fa1c33307b0f8f0977f34b2a95e7548460d9bf articles/powerfoil6-field-brief/index.html
+          bb8087efe714a34d68cbc1d16e98e3915083b731 articles/scissor-lift-planning-hvls-installations/index.html
+          2ddf2955208f604786a800a88970fed485cd9cde articles/vividair-gfy-ztech-taz-controls-field-guide/index.html
+          8e5b7efa23d4df5c232d519917729144c613aa40 articles/winter-destratification-hvls-fans/index.html
+          73c9eca6711176b5b8c709e621e82561d640e59e assets/favicon.svg
+          6423ad7af408dacef0a198faf6dd7a9294fd1fd5 assets/masthead.png
+          a5dc14e3556c1b523fe1ef0dd688580125041f68 assets/publication.css
+          20d385efd56bab1c8a545868fca9de9e5682f5ba assets/style.css
+          5b37fa31e1636295a72ff49415feed2296d33073 editorial/media/ART-REVIEW-2026-11-12.json
+          284b76729bace957864dcc4a76757af165f363ec editorial/media/TAZ-SECOND-PHOTO-HANDOFF.json
+          af4724180abbbf3cac4ed6aea64d2a03d6a5bb0c editorial/media/abb-2026-vfd-candidates.json
+          41af418c0450022da2f4003ad0072f0ffb35a518 editorial/media/art-director-checkpoint.json
+          020e0f0c65a71b2ad97b5fbf9fec4576abec2ac7 editorial/media/article-images.json
+          8f3eeac0aea4615b34b26bf6b97bc59436c8357f editorial/media/big-fan-guys-gallery-inventory.json
+          a003e47aad4b92b22d3dc32d7671f2bbeabc9b9f editorial/media/field-photo-inventory.json
+          5e33801ea87ad082a7e65a7551b93342f960cace editorial/media/greenheck-ds-series-2026-candidates.json
+          264ae35c9d5824d40bc56bbc6f3f48fe34adcc73 editorial/media/hvls-air-movement-candidates.json
+          fea5d2f01badbed7ce0665ce40d464a310cc2dc9 editorial/media/original/air-movement-vs-ventilation.svg
+          0fb9c2608e931507995cfebc039352b3a0f0894f editorial/media/original/asset-register.json
+          452242de3754308411db3f11b6163f528521545a editorial/media/original/fan-system-documentation.svg
+          89969c88ecd56e11c40b62b5da461f5115f8cfa6 editorial/media/original/hvls-fans-sprinkler-interlock-field-guide.svg
+          8d1b14c566efc6e6c49a56d0b174aaa7f2727742 editorial/media/original/optidrive-e4-fan-service-guide.svg
+          22c111f375d6eecafa9c12a6348435946c694c7c editorial/media/original/scissor-lift-access-planning.svg
+          9dfb3d565971fa4ad580caff9b3d1db8d822b325 editorial/media/original/vfd-compatibility-check.svg
+          8d7febec51fb7c75c533ca65932037dcee43ab86 editorial/media/powerfoil6-field-brief-candidates.json
+          8ab7146c8d0bfd1646734368d657b96a1abf1c82 editorial/media/publisher/bfg-field/big-ass-fans-hub-warehouse.webp
+          6d4d6c9497bea16af9abce589fc779818a11359b editorial/media/publisher/bfg-field/ceiling-fan.webp
+          47005b5c49ff213036be148fe880ec8de57a01b6 editorial/media/publisher/bfg-field/directional-fans.webp
+          b8709b62426bc95144352e50e71f9bb7ed4e374e editorial/media/publisher/bfg-field/elevated-install.webp
+          6cf9e00b90e834d1260158a09cd61706d8fee786 editorial/media/publisher/bfg-field/fan-hub.webp
+          ab45b8dd05446e84234550a68d93005b6b3dbdda editorial/media/publisher/bfg-field/fan-installation.webp
+          d5f951013b66deb9d68b55d8b13f2008679ddaaa editorial/media/publisher/bfg-field/hangar-airflow-context.webp
+          65fc70ad2121b7243023240eee4ddb2aa0db52b5 editorial/media/publisher/bfg-field/industrial-install.webp
+          c7b082ff4e381779d5efa9ef1ea940e7491bb81f editorial/media/publisher/bfg-field/mount-detail.webp
+          f2c66e221a23aa2762e4e029299dc50947ea4f10 editorial/media/publisher/bfg-field/production-floor.webp
+          9462eacc5249b28dddecf116f9130e15c127ffda editorial/media/publisher/bfg-field/provenance.json
+          ef9b56315aef9fb59e6c811a4cfcc68999a97683 editorial/media/publisher/bfg-field/warehouse-aisle.webp
+          dae950271aaf3d928f854965e3669818296d951d editorial/media/publisher/bfg-field/warehouse-hvls.webp
+          4d97cfc4ce4f43b1aeb9993a4d12ead561f76160 editorial/media/publisher/big-fan-guys-source-index.json
+          dc9f786b76cdbb7e91a0b65b81bcb0281bcef57e editorial/media/publisher/e4/optidrive-e4-illustration.webp
+          3cc7dfa52317747c319b1d24afc6d421d31293aa editorial/media/publisher/e4/provenance.json
+          054ccdf263b294342f12c8a831002a58b99fb807 editorial/media/publisher/production-96/controls-context.webp
+          8a64af98d0de675cba1e76072122687d613f7b23 editorial/media/publisher/production-96/e4-workbench-provenance.json
+          b7205285671ff50ad45f566e792b9ad88dbfe4fc editorial/media/publisher/production-96/e4-workbench.webp
+          4fab7bf0116b65a56f611917c882e5d7e1de60cc editorial/media/publisher/research/amca-cfei-explained.webp
+          4c17c52c417350006522438ddd2dc64e3ecea65e editorial/media/publisher/research/barn-fans.webp
+          cf3f4c6cdc42ae507cab8dc14cecfc6ef576dfae editorial/media/publisher/research/berkeley-ceiling-fan-ac.webp
+          ae55ff2b1a855037a41cef713f75531051f74f17 editorial/media/publisher/research/cec-smart-fans-thermostats.webp
+          214e46d88e4b38f51e07a60d5bd595b7ad5346f0 editorial/media/publisher/research/ecfr-430-32-energy-standards.webp
+          f9d54cb4c4323cd48ee55f90ec545086874afe30 editorial/media/publisher/research/factory-floor-fan.webp
+          b8722a40abf3c3a33513f5705ac03cc6f44ce752 editorial/media/publisher/research/osha-scissor-lift-safety.webp
+          bacc17fa0c62e3e01d2e13fa99ad4440b030f360 editorial/media/publisher/research/scissor-lifts.webp
+          005abe616fb58095f3ac67fc32adbce06dd3aeab editorial/media/publisher/research/vehicle-warehouse-fans.webp
+          00eb3ff326efd3a549b9b521967646598dde8146 editorial/media/publisher/research/warehouse-fan.webp
+          86e5b8acbbb2acac248735e0f0c27577cbd4eb3e editorial/media/publisher/taz-72-rights.json
+          f76c1a07bb9e29779fab27fd532983a7a0a08bab editorial/media/publisher/taz-72/media-manifest.json
+          0867f6dd0d8cabc34adf329bc2ca2099b32b94fd editorial/media/publisher/taz-72/taz-72-field-02.webp
+          60c89b4ec2587340c8efa14714fad5398a06eac9 editorial/media/publisher/taz-72/taz-72-field-03.webp
+          be2664ac2e78f0897f1f4be0f978999faceacda2 editorial/media/publisher/weekly/annual-hvls-service-checklist.webp
+          877763e5e25fa07615b5c0c87d2acfa6ecaa4952 editorial/media/publisher/weekly/cfei-vs-cfm-per-watt-field-guide.webp
+          535b9a89cbca7aad510f85ba30d939169e8da556 editorial/media/publisher/weekly/hvls-fan-clearances-four-manufacturers.webp
+          f51b5d31beac76bbd83838eec03e8239903f228e editorial/media/publisher/weekly/hvls-fan-guy-wires-safety-cables.webp
+          411b936521d681a77d987db3a31f0ae57f7a446c editorial/media/publisher/weekly/hvls-fan-vfd-motor-cable-length.webp
+          5ed48ed5a040e1ea67569b3bc0566e3a7d9be963 editorial/media/publisher/weekly/one-big-fan-vs-small-fans.webp
+          411b936521d681a77d987db3a31f0ae57f7a446c editorial/media/publisher/weekly/vividair-gfy-ztech-taz-controls-field-guide.webp
+          78aaeba324b66bee8a6abdffb4a23069ef7a12fc editorial/media/publisher/weekly/vividair-taz-72-field-guide.webp
+          db0a515a7e26016dc6b66b934647b6e4f949529b editorial/media/publisher/weekly/winter-destratification-hvls-fans.webp
+          84d99eaf790427d890ceb89e8aa2c28aeea174f8 index.html
+          4de5f9706777485bc00add2ec20dd0509e42c1a9 resources/index.html
+          8f5d8fe9aedf3780f3ec724d7640bd0156d8c399 resources/research-index.json
+          fa9a22868b37dcdc05d9c529f6259440d8e04ed7 rss.xml
+          835e91ca3244a68602383f05c167c69b678cc0e6 sitemap.xml"""
+          approved = {}
+          for line in manifest.splitlines():
+              digest, name = line.strip().split(' ', 1)
+              p = src / name
+              if not p.is_file() or any(q.is_symlink() for q in [p, *p.parents]):
+                  raise SystemExit('Invalid approved source path')
+              data = p.read_bytes()
+              actual = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\x00' + data).hexdigest()
+              if actual != digest:
+                  raise SystemExit('Approved content changed; review required')
+              approved[name] = data
+          allowed = {'.html', '.css', '.json', '.jpg', '.png', '.svg', '.webp'}
+          found = set()
+          for name in ('index.html', 'rss.xml', 'sitemap.xml'):
+              found.add(name)
+          for folder in ('articles', 'assets', 'resources', 'editorial/media'):
+              for p in (src / folder).rglob('*'):
+                  if p.is_symlink():
+                      raise SystemExit('Symlink rejected')
+                  rel = p.relative_to(src)
+                  if p.is_file() and p.suffix in allowed and not any(s.startswith('.') for s in rel.parts):
+                      found.add(str(rel))
+          if found != set(approved):
+              raise SystemExit('Publication manifest changed; review required')
+          if out.exists():
+              shutil.rmtree(out)
+          for name, data in approved.items():
+              p = out / name
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_bytes(data)
+          shutil.rmtree(src)
+          print(f'Copied {len(approved)} approved public files')
+          PY
       - name: Commit if anything changed
         run: |
           git add -A hvls-360
