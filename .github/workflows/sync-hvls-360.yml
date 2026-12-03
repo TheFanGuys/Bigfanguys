@@ -2,11 +2,9 @@ name: Sync HVLS 360
 # Copies the public HVLS 360 magazine (TheFanGuys/HVLS-360) into /hvls-360
 # so it is served at https://bigfanguys.com/hvls-360/.
 on:
-  schedule:
-    - cron: '*/15 * * * *'   # every 15 minutes
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: sync-hvls-360
   cancel-in-progress: false
@@ -21,23 +19,30 @@ jobs:
           repository: TheFanGuys/HVLS-360
           ref: main
           path: .hvls-src
-      - name: Copy the public magazine
+          token: ${{ secrets.HVLS360_READONLY_TOKEN }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Validate publication candidates without publishing
         run: |
-          set -e
-          rm -rf hvls-360
-          mkdir -p hvls-360/editorial
-          cp .hvls-src/index.html .hvls-src/rss.xml .hvls-src/sitemap.xml hvls-360/
-          cp -r .hvls-src/articles .hvls-src/assets .hvls-src/resources hvls-360/
-          cp -r .hvls-src/editorial/media hvls-360/editorial/
-          rm -f hvls-360/articles/*.md
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          src = Path('.hvls-src')
+          roots = ['index.html', 'rss.xml', 'sitemap.xml']
+          dirs = ['articles', 'assets', 'resources', 'editorial/media']
+          allowed = {'.html', '.css', '.json', '.jpg', '.png', '.svg', '.webp'}
+          candidates = []
+          for name in roots:
+              p = src / name
+              assert p.is_file() and not p.is_symlink(), name
+              candidates.append(p)
+          for name in dirs:
+              d = src / name
+              assert d.is_dir() and not d.is_symlink(), name
+              for p in d.rglob('*'):
+                  assert not p.is_symlink(), 'Symlink rejected'
+                  if p.is_file() and p.suffix in allowed and not any(s.startswith('.') for s in p.relative_to(src).parts):
+                      candidates.append(p)
+          print(f'Eligible candidates: {len(candidates)}; editorial approval still required')
+          PY
           rm -rf .hvls-src
-      - name: Commit if anything changed
-        run: |
-          git add -A hvls-360
-          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git -c user.name="hvls-360-sync" -c user.email="actions@github.com" commit -m "Sync HVLS 360 magazine"
-          for i in 1 2 3; do
-            git pull --rebase -q origin main && git push && exit 0
-            sleep 5
-          done
-          exit 1
