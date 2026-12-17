@@ -40,7 +40,9 @@ jobs:
           ef2e18df04501bea1a5d4ff448271587f802943b articles/greenheck-ds-series-2026-field-report/index.html
           97da05cccfd1175a9cd7f557c109d5e939e25026 articles/hvls-air-movement-vs-ventilation/index.html
           8a27dae15f1d9520c9bfcf82ecacbc52a93108cc articles/hvls-fan-clearances-four-manufacturers/index.html
+          cff59e45b32599013bfedce7b464c21343293500 articles/hvls-fan-fault-codes-four-brands/index.html
           448ed42b087704173c41825271702e476a4f392e articles/hvls-fan-guy-wires-safety-cables/index.html
+          1334c7deef83878303a4ea3e6428b9d498f641a6 articles/hvls-fan-power-feed-breakers-disconnects/index.html
           39213c3234d948e3c4892a695945f5792333086f articles/hvls-fan-vfd-motor-cable-length/index.html
           a9efdde4004d05b052bbb1fb4b1d84577e90eb44 articles/hvls-fans-sprinkler-interlock-field-guide/index.html
           00ae19936c646752a0471c2165bd864fbd837200 articles/one-big-fan-vs-small-fans/index.html
@@ -57,7 +59,7 @@ jobs:
           284b76729bace957864dcc4a76757af165f363ec editorial/media/TAZ-SECOND-PHOTO-HANDOFF.json
           af4724180abbbf3cac4ed6aea64d2a03d6a5bb0c editorial/media/abb-2026-vfd-candidates.json
           41af418c0450022da2f4003ad0072f0ffb35a518 editorial/media/art-director-checkpoint.json
-          020e0f0c65a71b2ad97b5fbf9fec4576abec2ac7 editorial/media/article-images.json
+          523b0fd1c1a61f10bffe004dbf9c72b0031a64f9 editorial/media/article-images.json
           8f3eeac0aea4615b34b26bf6b97bc59436c8357f editorial/media/big-fan-guys-gallery-inventory.json
           a003e47aad4b92b22d3dc32d7671f2bbeabc9b9f editorial/media/field-photo-inventory.json
           5e33801ea87ad082a7e65a7551b93342f960cace editorial/media/greenheck-ds-series-2026-candidates.json
@@ -106,17 +108,19 @@ jobs:
           be2664ac2e78f0897f1f4be0f978999faceacda2 editorial/media/publisher/weekly/annual-hvls-service-checklist.webp
           877763e5e25fa07615b5c0c87d2acfa6ecaa4952 editorial/media/publisher/weekly/cfei-vs-cfm-per-watt-field-guide.webp
           535b9a89cbca7aad510f85ba30d939169e8da556 editorial/media/publisher/weekly/hvls-fan-clearances-four-manufacturers.webp
+          8dc253f9441ac8197777cb80adbfc47f22a2c7a8 editorial/media/publisher/weekly/hvls-fan-fault-codes-four-brands.webp
           f51b5d31beac76bbd83838eec03e8239903f228e editorial/media/publisher/weekly/hvls-fan-guy-wires-safety-cables.webp
+          4a883c536e646b10051b0c55879dddacccbb812e editorial/media/publisher/weekly/hvls-fan-power-feed-breakers-disconnects.webp
           411b936521d681a77d987db3a31f0ae57f7a446c editorial/media/publisher/weekly/hvls-fan-vfd-motor-cable-length.webp
           5ed48ed5a040e1ea67569b3bc0566e3a7d9be963 editorial/media/publisher/weekly/one-big-fan-vs-small-fans.webp
           411b936521d681a77d987db3a31f0ae57f7a446c editorial/media/publisher/weekly/vividair-gfy-ztech-taz-controls-field-guide.webp
           78aaeba324b66bee8a6abdffb4a23069ef7a12fc editorial/media/publisher/weekly/vividair-taz-72-field-guide.webp
           db0a515a7e26016dc6b66b934647b6e4f949529b editorial/media/publisher/weekly/winter-destratification-hvls-fans.webp
-          84d99eaf790427d890ceb89e8aa2c28aeea174f8 index.html
+          eba1e5e54f87fc948519ecb50dc1e36cabbb52b7 index.html
           4de5f9706777485bc00add2ec20dd0509e42c1a9 resources/index.html
           8f5d8fe9aedf3780f3ec724d7640bd0156d8c399 resources/research-index.json
-          fa9a22868b37dcdc05d9c529f6259440d8e04ed7 rss.xml
-          835e91ca3244a68602383f05c167c69b678cc0e6 sitemap.xml"""
+          c8bbc7f767252b5ad144fad40d9ec9a6b7116c1c rss.xml
+          7fc8c33f3e43ba10c1821cd3e174e9c6187c4f98 sitemap.xml"""
           approved = {}
           for line in manifest.splitlines():
               digest, name = line.strip().split(' ', 1)
