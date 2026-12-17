@@ -477,6 +477,52 @@
         "reviewer": "Weekly article worker (Art desk)",
         "evidence": "office/weekly_article.py"
       }
+    },
+    "hvls-fan-power-feed-breakers-disconnects": {
+      "file": "editorial/media/publisher/weekly/hvls-fan-power-feed-breakers-disconnects.webp",
+      "alt": "Supply and motor wires landed on the terminal blocks inside a fan drive",
+      "caption": "Supply and motor leads landed in a fan drive on a Big Fan Guys job.",
+      "kind": "photo",
+      "credit": "Big Fan Guys",
+      "presentation": {
+        "card": {
+          "fit": "contain",
+          "position": "50% 50%"
+        },
+        "lead": {
+          "fit": "contain",
+          "position": "50% 50%"
+        }
+      },
+      "crop_review": {
+        "reviewed": "2026-12-08",
+        "scope": "Landscape lead; subject checked visually on phone and desktop widths.",
+        "reviewer": "Weekly article worker (Art desk)",
+        "evidence": "office/weekly_article.py"
+      }
+    },
+    "hvls-fan-fault-codes-four-brands": {
+      "file": "editorial/media/publisher/weekly/hvls-fan-fault-codes-four-brands.webp",
+      "alt": "Worker on a raised scissor lift beneath a five-blade HVLS fan in a warehouse",
+      "caption": "Working under a five-blade HVLS fan from a scissor lift. Big Fan Guys field photograph.",
+      "kind": "photo",
+      "credit": "Big Fan Guys",
+      "presentation": {
+        "card": {
+          "fit": "contain",
+          "position": "50% 50%"
+        },
+        "lead": {
+          "fit": "contain",
+          "position": "50% 50%"
+        }
+      },
+      "crop_review": {
+        "reviewed": "2026-12-15",
+        "scope": "Landscape lead; subject checked visually on phone and desktop widths.",
+        "reviewer": "Weekly article worker (Art desk)",
+        "evidence": "office/weekly_article.py"
+      }
     }
   }
 }

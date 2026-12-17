@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HVLS Fan Fault Codes: Four Brands Compared | HVLS 360°</title><meta name="description" content="What HVLS fan fault codes mean on MacroAir, Greenheck, CaptiveAire and Rite-Hite fans, and the power, cable and motor checks that find the problem."><meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://bigfanguys.com/hvls-360/articles/hvls-fan-fault-codes-four-brands/"><meta property="og:type" content="article"><meta property="og:title" content="HVLS Fan Fault Codes: Four Brands Compared">
+<meta property="og:description" content="What HVLS fan fault codes mean on MacroAir, Greenheck, CaptiveAire and Rite-Hite fans, and the power, cable and motor checks that find the problem."><meta property="og:url" content="https://bigfanguys.com/hvls-360/articles/hvls-fan-fault-codes-four-brands/">
+<meta property="og:image" content="https://bigfanguys.com/hvls-360/assets/masthead.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="HVLS 360 RSS" href="https://bigfanguys.com/hvls-360/rss.xml">
+<link rel="stylesheet" href="../../assets/style.css"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"HVLS Fan Down: Reading the Fault Codes on Four Brands","description":"What HVLS fan fault codes mean on MacroAir, Greenheck, CaptiveAire and Rite-Hite fans, and the power, cable and motor checks that find the problem.","datePublished":"2026-12-15","dateModified":"2026-12-15","mainEntityOfPage":{"@type":"WebPage","@id":"https://bigfanguys.com/hvls-360/articles/hvls-fan-fault-codes-four-brands/"},"publisher":{"@type":"Organization","name":"Big Fan Guys","url":"https://bigfanguys.com/"},"author":{"@type":"Organization","name":"HVLS 360° Editorial Desk"}}</script><link rel="stylesheet" href="../../assets/publication.css?v=20261112-bfg"></head><body>
+<div class="top"><div class="wrap"><span>HVLS 360° / Industry Intelligence</span><span>Presented by Big Fan Guys</span></div></div>
+<header class="masthead wrap"><a href="../../" aria-label="HVLS 360 home"><img src="../../assets/masthead.png" alt="HVLS 360 Industry Intelligence" width="2048" height="896"></a></header>
+<nav class="nav" aria-label="Primary"><div class="wrap"><a href="../../">Home</a><a href="../../#departments">Industry News</a><a href="../../#departments">Technology</a><a href="../../#departments">Installation</a><a href="../../#departments">Service &amp; VFDs</a></div></nav>
+<main class="article"><p class="breadcrumbs"><a href="../../">Home</a> / Service &amp; VFDs</p>
+<div class="eyebrow">Service &amp; VFDs</div><h1>HVLS Fan Down: Reading the Fault Codes on Four Brands</h1><p class="meta">HVLS 360° Editorial Desk · December 15, 2026</p>
+<figure class="article-lead photo"><img src="../../editorial/media/publisher/weekly/hvls-fan-fault-codes-four-brands.webp" alt="Worker on a raised scissor lift beneath a five-blade HVLS fan in a warehouse" loading="lazy" decoding="async" style="object-fit:contain;object-position:50% 50%"><figcaption>Working under a five-blade HVLS fan from a scissor lift. Big Fan Guys field photograph. — Big Fan Guys</figcaption></figure><div class="article-body"><p>Code 5 on a MacroAir direct-drive fan with a Schneider drive means the drive lost its controller [1]. Code 5 on a MacroAir AirVolution or AirLegacy with a Yaskawa drive is a short on the motor side [2]. On a Greenheck Amplify DS, it&#x27;s high voltage inside the drive [3]. Get the fan brand and the drive brand before you look up a number.</p>
+<p>Write the code down before you kill the power. On Rite-Hite&#x27;s Revolution and Rogue fans, you can also pull the previous fault out of the Schneider drive, under SUP-LFt on an Altivar 312 or dP1 on an Altivar 12 [4].</p>
+<h2>Give the drive time to drop out</h2>
+<p>Flip a breaker off and right back on and you can cause a second fault. Greenheck lists rapid power-cycling as a cause of its code 6, bus undervoltage, and wants 30 to 60 seconds off before you restore power [3]. Rite-Hite&#x27;s reset is 30 seconds with the load switch off, then cycle the fan control switch [4].</p>
+<p>Before you open the drive, give it longer. CaptiveAire calls for at least three minutes off so the capacitors can bleed down [5].</p>
+<h2>Dark display or low voltage</h2>
+<p>Start at the line side with a meter. Rite-Hite has you read L1 to L2, L2 to L3 and L1 to L3, and all three should land within 2% of each other [4]. Greenheck wants supply voltage within 10% of the drive&#x27;s rating [3].</p>
+<ul>
+<li>MacroAir direct drive, code 1003: no line power. Look for an open breaker, a loose input wire, a blown panel fuse or the wrong supply, like 208 V on a 480 V drive [1].</li>
+<li>MacroAir with Yaskawa, code 27 (PF): the drive is missing an input phase [2].</li>
+<li>CaptiveAire with a Lenze SMV drive, F_LF: low DC bus voltage. Brownouts are a common cause, and a failing motor can do it too [5].</li>
+</ul>
+<h2>Display is on and the fan won&#x27;t start</h2>
+<p>Check the fire alarm tie-in early.</p>
+<p>On MacroAir&#x27;s direct-drive fans that shows up as code 1018, Safe Torque Off. The signal runs on the orange and orange-white wires in the CAT5e, which land on the STO and P24 terminals [1]. On the Yaskawa fans, the tell is a flashing Run light, and the same pair lands on S5 and SC [2]. MacroAir says that pair has to be shorted together for the fan to run. Find out if a fire relay is in the circuit before you jumper anything.</p>
+<p>Greenheck&#x27;s DS fans stay off until the alarm is cleared and the fire system is reset. If a fan won&#x27;t come back after a fire system test, look at the relay. It has to be electromechanical, and solid-state relays can&#x27;t be used [3].</p>
+<h2>Lost communication</h2>
+<p>MacroAir&#x27;s Schneider drives throw code 5 after more than 10 seconds without a signal from the controller [6]. Greenheck calls the same problem code 1 [3]. Go after the cable first:</p>
+<ul>
+<li>MacroAir wants shielded CAT5e or better, no more than 200 ft to a standard touchscreen [6].</li>
+<li>Get it away from the power wiring, and don&#x27;t leave a coil of extra cable in the run [1].</li>
+<li>Check that the drive is grounded and the touchscreen is plugged in [1].</li>
+<li>On a network, isolate the fans, test each one, then add them back one at a time. One bad drive can take down the others [6].</li>
+</ul>
+<h2>Overload, overcurrent and impact faults</h2>
+<p>On MacroAir direct drives, codes 7 and 17 can come from the wrong blade size in the program or an autotune done on a warm motor. Let the fan sit at least an hour, then autotune it again [1].</p>
+<p>Greenheck&#x27;s code 2 is impact detection. Look for something in the blade path, then check that fan size and blade count in the control match what&#x27;s hanging, and reseat the motor power and hall cables at the drive [3].</p>
+<p>Code 9 on the Greenheck is overspeed. The wrong fan size or blade count can cause it, and so can wind through an open overhead door. Close the door or move the fan [3].</p>
+<h2>High voltage on the way down</h2>
+<p>A big fan slowing down pushes energy back into the drive. If it trips on overvoltage during the stop, look at the decel time. CaptiveAire lists a short decel time as a cause of its F_HF fault, along with high line voltage [5]. Rite-Hite sends you to the same two places [4].</p>
+<h2>Sort out the motor, the cable and the drive</h2>
+<p>Lock it out, wait out the capacitors, and ohm the motor from the drive. Rite-Hite has you pull the motor cable off U, V, W and ground at the drive. Phase to phase, the three readings should match within 5%. Each phase to ground should show OL. If anything&#x27;s off, disconnect the cable at the motor and take the same readings there [4]. Good numbers at the motor and bad ones at the drive mean you&#x27;re replacing cable.</p>
+<p>On an output fault (F_OF), CaptiveAire also has you cap off the motor leads, power back up and run the drive with nothing on it. If it still trips, the drive is bad. If it runs, the trouble is probably downstream in the wire or the motor [5]. Follow the manual for your fan before you try that one. MacroAir&#x27;s drives fault on a missing motor lead, code 20 on the Schneider and 28 on the Yaskawa [1][2].</p>
+<p>If the drive&#x27;s on the wall, do the ohm test there before you send for a lift. It reads through the cable and the motor windings together, so a good set may save you the trip up.</p>
+<h3>Sources</h3>
+<p>[1] MacroAir, <em>Direct Drive Fault Code List</em>, updated July 7, 2025: <a href="https://support.macroairfans.com/hc/en-us/articles/26609017024539-Direct-Drive-Fault-Code-List-Public" rel="noopener noreferrer" target="_blank">https://support.macroairfans.com/hc/en-us/articles/26609017024539-Direct-Drive-Fault-Code-List-Public</a></p>
+<p>[2] MacroAir, <em>AirVolution / AirLegacy Fault Code List, Yaskawa Drives</em>, updated September 20, 2024: <a href="https://support.macroairfans.com/hc/en-us/articles/28859416687131-AirVolution-AirLegacy-Fault-Code-List-Yaskawa-Drives-Public" rel="noopener noreferrer" target="_blank">https://support.macroairfans.com/hc/en-us/articles/28859416687131-AirVolution-AirLegacy-Fault-Code-List-Yaskawa-Drives-Public</a></p>
+<p>[3] Greenheck, <em>AMPLIFY Model DS Overhead Ceiling Fans</em>, Doc. 483568 Rev. 6, September 2022: <a href="https://content.greenheck.com/public/DAMProd/Original/10007/483568DS_iom.pdf" rel="noopener noreferrer" target="_blank">https://content.greenheck.com/public/DAMProd/Original/10007/483568DS_iom.pdf</a></p>
+<p>[4] Rite-Hite, <em>Revolution and Rogue HVLS Fan Manual</em>, Pub. AMEN00064, April 20, 2018: <a href="https://ritehite.com/en/am/resource-center/manuals/f8b538e68f61499caffdf270ec1af88c/revolution_fan_rev23,-d-,3web" rel="noopener noreferrer" target="_blank">https://ritehite.com/en/am/resource-center/manuals/f8b538e68f61499caffdf270ec1af88c/revolution_fan_rev23,-d-,3web</a></p>
+<p>[5] CaptiveAire, <em>VFD Fault Codes and Troubleshooting, AC Tech Lenze SMV Series</em>: <a href="https://support.captiveaire.com/portal/en/kb/articles/vfd-fault-codes-and-troubleshooting" rel="noopener noreferrer" target="_blank">https://support.captiveaire.com/portal/en/kb/articles/vfd-fault-codes-and-troubleshooting</a></p>
+<p>[6] MacroAir, <em>SLF1 Fault (Fault Code 5) Modbus Communication Timeout</em>, updated July 7, 2025: <a href="https://support.macroairfans.com/hc/en-us/articles/26606303700763" rel="noopener noreferrer" target="_blank">https://support.macroairfans.com/hc/en-us/articles/26606303700763</a></p></div>
+<aside class="bfg-cta" aria-label="Big Fan Guys"><p><strong>Need HVLS fans installed, serviced or moved?</strong> Big Fan Guys installs and services big fans nationwide.</p><a href="https://bigfanguys.com/#contact">Get a free consultation</a></aside></main>
+<footer class="foot"><div class="wrap">© HVLS 360° · Published by <a href="https://bigfanguys.com/">Big Fan Guys</a> · <a href="../../rss.xml">RSS</a></div></footer>
+</body></html>
